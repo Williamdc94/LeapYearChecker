@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Leap Year Calculator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .glass-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 30px 25px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(14px, 2.5vw, 18px);
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+      color: #00e5ff;
+    }
+
+    h2 {
+      font-size: clamp(18px, 4vw, 24px);
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #00e5ff, #00bcd4);
+      color: #003344;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.6);
+    }
+
+    #result {
+      margin-top: 15px;
+      font-size: clamp(14px, 3vw, 18px);
+      font-weight: bold;
+      min-height: 24px;
+    }
+
+    /* Extra small screens */
+    @media (max-width: 400px) {
+      .glass-card {
+        padding: 20px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glass-card">
+    <h1>CSC 399.1 PROJECT</h1>
+    <h2>Leap Year Calculator</h2>
+
+    <input type="number" id="yearInput" placeholder="Enter a year">
+    <button onclick="checkLeapYear()">Check Year</button>
+
+    <p id="result"></p>
+  </div>
+
+  <script>
+    function checkLeapYear() {
+      const year = document.getElementById("yearInput").value;
+      const result = document.getElementById("result");
+
+      if (year === "") {
+        result.textContent = "Please enter a year.";
+        result.style.color = "#ff5252";
+        return;
+      }
+
+      if ((year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0)) {
+        result.textContent = year + " is a Leap Year ✅";
+        result.style.color = "#00ff9c";
+      } else {
+        result.textContent = year + " is NOT a Leap Year ❌";
+        result.style.color = "#ff5252";
+      }
+    }
+  </script>
+
+</body>
+</html>
